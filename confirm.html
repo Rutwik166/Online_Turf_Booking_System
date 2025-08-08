@@ -1,0 +1,31 @@
+<!-- confirm.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Booking Confirmed – GSA</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>🎉 Booking Confirmed</h1>
+    <p>Thank you for booking with GSA – Gurunanak Sports Arena</p>
+  </header>
+
+  <section>
+    <p><strong>Name:</strong> <span id="confName"></span></p>
+    <p><strong>Date:</strong> <span id="confDate"></span></p>
+    <p><strong>Time Slot:</strong> <span id="confTime"></span></p>
+
+    <a href="index.html" class="btn">Back to Home</a>
+  </section>
+
+  <script>
+    // Show booking info from sessionStorage
+    document.getElementById("confName").textContent = sessionStorage.getItem("bookingName");
+    document.getElementById("confDate").textContent = sessionStorage.getItem("bookingDate");
+    document.getElementById("confTime").textContent = sessionStorage.getItem("bookingTime");
+  </script>
+</body>
+</html>

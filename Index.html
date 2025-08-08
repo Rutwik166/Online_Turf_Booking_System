@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GSA – Gurunanak Sports Arena</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    
+  <header>
+    <div class="header-container">
+      <div class="header-left">
+        <h1>Gurunanak Sports Arena (GSA)</h1>
+        <p>The biggest cricket and football turf in Pulgaon!</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="highlights">
+    <h2>✅ Highlights</h2>
+    <ul>
+      <li>Open for individuals, groups, and clubs for practice sessions, friendly matches, and tournaments.</li>
+      <li>High-quality turf, proper lighting, and best-in-class facilities.</li>
+      <li><strong>Advance payment is mandatory</strong> to confirm any booking—No payment, No booking.</li>
+    </ul>
+  </section>
+
+  <section class="rules">
+    <h2>⚠ Rules & Policies</h2>
+    <ol>
+      <li>Bookings are only confirmed after full advance payment.</li>
+      <li>No refunds or rescheduling for last-minute cancellations.</li>
+      <li>Players must follow the time slot strictly. Late arrivals will not get extra time.</li>
+      <li>Management is not responsible for injuries or lost belongings.</li>
+      <li>Any damage to property will be charged to the concerned party.</li>
+    </ol>
+  </section>
+
+  <section class="contact">
+    <h2>📞 Book Now</h2>
+    <p>Contact: <a href="tel:9860255627">9860255627</a></p>
+    <p>Visit us at <strong>GSA, Pulgaon</strong></p>
+    <a href="booking.html" class="btn">Book a Slot</a>
+  </section>
+
+  <!-- 🔽 View Booked Slots Button BELOW Booking Section -->
+  <section class="view-bookings" style="text-align: center; margin-top: 20px;">
+    <button onclick="loadBookings()" class="btn" style="padding: 10px 20px; font-size: 16px;">📋 View Booked Slots</button>
+  </section>
+
+  <!-- 🔽 Booked Slots Table -->
+  <section id="bookingsSection" style="display: none; margin-top: 20px;">
+    <h2 style="text-align:center;">📋 All Booked Slots</h2>
+    <table id="bookingsTable" border="1" cellspacing="0" cellpadding="8" style="width:90%; margin: 0 auto;">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Phone</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Booked At</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Bookings will be inserted here -->
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    <p style="text-align:center;">© 2025 Gurunanak Sports Arena. All rights reserved.</p>
+  </footer>
+
+  <!-- 🔽 Firebase Firestore Script -->
+  <script type="module">
+    import { db } from "./firebase-config.js";
+    import {
+      collection,
+      getDocs,
+      query,
+      orderBy
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    async function loadBookings() {
+      const bookingsSection = document.getElementById("bookingsSection");
+      bookingsSection.style.display = "block";
+
+      const bookingsRef = collection(db, "bookings");
+      const q = query(bookingsRef, orderBy("timestamp", "desc"));
+      const snapshot = await getDocs(q);
+
+      const tbody = document.querySelector("#bookingsTable tbody");
+      tbody.innerHTML = "";
+
+      snapshot.forEach(doc => {
+        const booking = doc.data();
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+          <td>${booking.name}</td>
+          <td>${booking.phone}</td>
+          <td>${booking.date}</td>
+          <td>${booking.time}</td>
+          <td>${new Date(booking.timestamp).toLocaleString()}</td>
+        `;
+
+        tbody.appendChild(row);
+      });
+    }
+
+    window.loadBookings = loadBookings; // make it globally accessible
+  </script>
+</body>
+</html>

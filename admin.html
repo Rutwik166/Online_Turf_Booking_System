@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Booked Slots – GSA</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    #bookingsSection {
+      display: none;
+      margin-top: 20px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 8px 12px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📅 Gurunanak Sports Arena</h1>
+    <p>Click below to check booked slots</p>
+  </header>
+
+  <div style="text-align: center;">
+    <button onclick="showBookings()">Check Booked Slots</button>
+  </div>
+
+  <section id="bookingsSection">
+    <h2>Booked Slots</h2>
+    <table id="bookingsTable">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Phone</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Booked At</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Data will be inserted here -->
+      </tbody>
+    </table>
+  </section>
+
+  <script type="module">
+    import { db } from "./firebase-config.js";
+    import {
+      collection,
+      getDocs,
+      query,
+      orderBy
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    async function loadBookings() {
+      const bookingsRef = collection(db, "bookings");
+      const q = query(bookingsRef, orderBy("timestamp", "desc"));
+      const snapshot = await getDocs(q);
+
+      const tbody = document.querySelector("#bookingsTable tbody");
+      tbody.innerHTML = "";
+
+      snapshot.forEach(doc => {
+        const booking = doc.data();
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+          <td>${booking.name}</td>
+          <td>${booking.phone}</td>
+          <td>${booking.date}</td>
+          <td>${booking.time}</td>
+          <td>${new Date(booking.timestamp).toLocaleString()}</td>
+        `;
+
+        tbody.appendChild(row);
+      });
+    }
+
+    window.showBookings = async function() {
+      document.getElementById("bookingsSection").style.display = "block";
+      await loadBookings();
+    };
+  </script>
+</body>
+</html>

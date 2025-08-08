@@ -1,0 +1,61 @@
+<!-- login.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GSA Admin Login</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+    }
+    input {
+      padding: 10px;
+      margin: 10px;
+      width: 250px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+    }
+    #error {
+      color: red;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h2>GSA Admin Login</h2>
+  <input type="email" id="email" placeholder="Enter admin email" /><br />
+  <input type="password" id="password" placeholder="Enter password" /><br />
+  <button id="loginBtn">Login</button>
+  <p id="error"></p>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { firebaseConfig } from "./firebase-config.js";
+     
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth();
+
+    document.getElementById("loginBtn").addEventListener("click", () => {
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+
+      signInWithEmailAndPassword(auth, email, password)
+        .then(() => {
+          // ✅ Redirect to admin.html on success
+          window.location.href = "admin.html";
+        })
+        .catch((error) => {
+          // ❌ Show user-friendly error
+          document.getElementById("error").innerText = "Invalid email or password.";
+          console.error("Login failed:", error.message);
+        });
+    });
+  </script>
+</body>
+</html>
